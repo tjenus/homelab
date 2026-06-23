@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="search-bar">
+  <form action="{{ url_for('board.search') }}" method="get" class="search-form">
+    <input type="text" name="q" class="form-control search-input" placeholder="{{ _('Search posts…') }}" value="">
+    <select name="category_id" class="form-control search-select">
+      <option value="0">{{ _('All categories') }}</option>
+      {% for cat in categories %}
+        <option value="{{ cat.id }}">{{ _(cat.name) }}</option>
+      {% endfor %}
+    </select>
+    {% if current_user.is_authenticated and current_user.latitude %}
+    <select name="radius" class="form-control search-select">
+      <option value="0">{{ _('Any distance') }}</option>
+      <option value="10">10 km</option>
+      <option value="25">25 km</option>
+      <option value="50">50 km</option>
+      <option value="100">100 km</option>
+      <option value="200">200 km</option>
+    </select>
+    {% endif %}
+    <button type="submit" class="btn btn-primary">{{ _('Search') }}</button>
+  </form>
+</div>
+
+<div class="board-layout">
+  <aside class="sidebar">
+    <h2>{{ _('Categories') }}</h2>
+    {% if categories %}
+      <ul class="category-list">
+        {% for cat in categories %}
+        <li>
+          <a href="{{ url_for('board.category', category_id=cat.id) }}">{{ _(cat.name) }}</a>
+          {% if cat.description %}<p class="small text-muted">{{ _(cat.description) }}</p>{% endif %}
+        </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="text-muted">{{ _('No categories yet.') }}</p>
+    {% endif %}
+  </aside>
+
+  <main class="board-main">
+    <div class="board-header">
+      <h2>{{ _('Recent Posts') }}</h2>
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('board.new_post') }}" class="btn btn-primary">{{ _('+ New Post') }}</a>
+      {% endif %}
+    </div>
+    {% if recent_posts.items %}
+      <ul class="post-list">
+        {% for post in recent_posts.items %}
+        <li class="post-item">
+          {% if post.image_path %}
+          <a href="{{ url_for('board.post_detail', post_id=post.id) }}" class="post-thumb">
+            <img src="{{ url_for('static', filename='uploads/' ~ post.image_path) }}" alt="{{ post.title }}">
+          </a>
+          {% endif %}
+          <div class="post-content">
+            <div class="post-meta">
+              <span class="category-tag">{{ _(post.category.name) }}</span>
+              {% if post.price is not none %}
+                <span class="price-tag">₾{{ "%.2f"|format(post.price|float) }}</span>
+              {% else %}
+                <span class="price-tag free">{{ _('Free') }}</span>
+              {% endif %}
+            </div>
+            <a class="post-title" href="{{ url_for('board.post_detail', post_id=post.id) }}">{{ post.title }}</a>
+            <div class="post-info">
+              <a href="{{ url_for('auth.profile', username=post.author.username) }}" class="author-link">
+                <span class="avatar-xs">
+                  {% if post.author.avatar %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ post.author.avatar) }}" alt="">
+                  {% else %}
+                    {{ post.author.username[0].upper() }}
+                  {% endif %}
+                </span>
+                {{ post.author.username }}
+              </a>
+              {% if post.author.location %}· 📍 {{ post.author.location }}{% endif %}
+              · {{ post.created_at.strftime('%Y-%m-%d') }}
+              · {{ post.comments.count() }} {{ _('comments') }}
+            </div>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      <div class="pagination">
+        {% if recent_posts.has_prev %}
+          <a href="{{ url_for('board.index', page=recent_posts.prev_num) }}">&laquo; {{ _('Previous') }}</a>
+        {% endif %}
+        <span class="text-muted small">{{ _('Page') }} {{ recent_posts.page }} / {{ recent_posts.pages }}</span>
+        {% if recent_posts.has_next %}
+          <a href="{{ url_for('board.index', page=recent_posts.next_num) }}">{{ _('Next') }} &raquo;</a>
+        {% endif %}
+      </div>
+    {% else %}
+      <p class="text-muted">{{ _('No posts yet. Be the first to post!') }}</p>
+    {% endif %}
+  </main>
+</div>
+{% endblock %}

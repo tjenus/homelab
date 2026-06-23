@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="profile-header">
+  <span class="avatar-lg">
+    {% if profile_user.avatar %}
+      <img src="{{ url_for('static', filename='uploads/' ~ profile_user.avatar) }}" alt="{{ profile_user.username }}">
+    {% else %}
+      {{ profile_user.username[0].upper() }}
+    {% endif %}
+  </span>
+  <div class="profile-info">
+    <h1>{{ profile_user.username }}</h1>
+    {% if profile_user.bio %}
+      <p class="profile-bio">{{ profile_user.bio }}</p>
+    {% endif %}
+    <div class="profile-meta">
+      {% if profile_user.location %}
+        <span class="profile-location">📍 {{ profile_user.location }}</span>
+      {% endif %}
+      <span class="text-muted small">{{ _('Joined') }} {{ profile_user.created_at.strftime('%B %Y') }}</span>
+      <span class="role-badge role-{{ profile_user.role }}">{{ _(profile_user.role) }}</span>
+    </div>
+  </div>
+  <div class="profile-actions">
+    {% if current_user.is_authenticated and current_user.id == profile_user.id %}
+      <a href="{{ url_for('auth.settings') }}" class="btn btn-secondary">{{ _('Edit Profile') }}</a>
+    {% elif current_user.is_authenticated %}
+      <a href="{{ url_for('messages.compose') }}?to={{ profile_user.username }}" class="btn btn-secondary">{{ _('Send Message') }}</a>
+    {% endif %}
+  </div>
+</div>
+
+<h2>{{ _('Posts by') }} {{ profile_user.username }}</h2>
+{% if posts.items %}
+  <ul class="post-list">
+    {% for post in posts.items %}
+    <li class="post-item">
+      {% if post.image_path %}
+      <a href="{{ url_for('board.post_detail', post_id=post.id) }}" class="post-thumb">
+        <img src="{{ url_for('static', filename='uploads/' ~ post.image_path) }}" alt="{{ post.title }}">
+      </a>
+      {% endif %}
+      <div class="post-content">
+        <div class="post-meta">
+          <span class="category-tag">{{ _(post.category.name) }}</span>
+          {% if post.price is not none %}
+            <span class="price-tag">₾{{ "%.2f"|format(post.price|float) }}</span>
+          {% else %}
+            <span class="price-tag free">{{ _('Free') }}</span>
+          {% endif %}
+        </div>
+        <a class="post-title" href="{{ url_for('board.post_detail', post_id=post.id) }}">{{ post.title }}</a>
+        <div class="post-info">
+          {{ post.created_at.strftime('%Y-%m-%d') }}
+          · {{ post.comments.count() }} {{ _('comments') }}
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+  <div class="pagination">
+    {% if posts.has_prev %}
+      <a href="{{ url_for('auth.profile', username=profile_user.username, page=posts.prev_num) }}">&laquo; {{ _('Previous') }}</a>
+    {% endif %}
+    {% if posts.has_next %}
+      <a href="{{ url_for('auth.profile', username=profile_user.username, page=posts.next_num) }}">{{ _('Next') }} &raquo;</a>
+    {% endif %}
+  </div>
+{% else %}
+  <p class="text-muted">{{ _('No posts yet.') }}</p>
+{% endif %}
+{% endblock %}

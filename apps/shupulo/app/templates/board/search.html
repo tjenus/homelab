@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1>{{ _('Search') }}</h1>
+</div>
+
+<div class="search-bar">
+  <form action="{{ url_for('board.search') }}" method="get" class="search-form">
+    <input type="text" name="q" class="form-control search-input" placeholder="{{ _('Search posts…') }}" value="{{ q }}">
+    <select name="category_id" class="form-control search-select">
+      <option value="0">{{ _('All categories') }}</option>
+      {% for cat in categories %}
+        <option value="{{ cat.id }}" {% if cat.id == selected_category_id %}selected{% endif %}>{{ _(cat.name) }}</option>
+      {% endfor %}
+    </select>
+    <select name="radius" class="form-control search-select">
+      <option value="0" {% if radius == 0 %}selected{% endif %}>{{ _('Any distance') }}</option>
+      <option value="10" {% if radius == 10 %}selected{% endif %}>10 km</option>
+      <option value="25" {% if radius == 25 %}selected{% endif %}>25 km</option>
+      <option value="50" {% if radius == 50 %}selected{% endif %}>50 km</option>
+      <option value="100" {% if radius == 100 %}selected{% endif %}>100 km</option>
+      <option value="200" {% if radius == 200 %}selected{% endif %}>200 km</option>
+    </select>
+    <button type="submit" class="btn btn-primary">{{ _('Search') }}</button>
+  </form>
+</div>
+
+{% if no_location %}
+  <div class="alert alert-warning">
+    {{ _('Set your location in') }} <a href="{{ url_for('auth.settings') }}">{{ _('profile settings') }}</a> {{ _('to use proximity search.') }}
+  </div>
+{% endif %}
+
+{% if proximity_active %}
+  <p class="text-muted small">{{ _('Showing posts from sellers within') }} {{ radius }} km {{ _('of your location.') }}</p>
+{% endif %}
+
+{% if posts %}
+  <p class="text-muted small" style="margin-bottom:8px;">{{ posts|length }} {{ _('result(s)') }}{% if q %} {{ _('for') }} "{{ q }}"{% endif %}</p>
+  <ul class="post-list">
+    {% for post in posts %}
+    <li class="post-item">
+      {% if post.image_path %}
+      <a href="{{ url_for('board.post_detail', post_id=post.id) }}" class="post-thumb">
+        <img src="{{ url_for('static', filename='uploads/' ~ post.image_path) }}" alt="{{ post.title }}">
+      </a>
+      {% endif %}
+      <div class="post-content">
+        <div class="post-meta">
+          <span class="category-tag">{{ _(post.category.name) }}</span>
+          {% if post.price is not none %}
+            <span class="price-tag">₾{{ "%.2f"|format(post.price|float) }}</span>
+          {% else %}
+            <span class="price-tag free">{{ _('Free') }}</span>
+          {% endif %}
+        </div>
+        <a class="post-title" href="{{ url_for('board.post_detail', post_id=post.id) }}">{{ post.title }}</a>
+        <div class="post-info">
+          <a href="{{ url_for('auth.profile', username=post.author.username) }}" class="author-link">
+            <span class="avatar-xs">
+              {% if post.author.avatar %}
+                <img src="{{ url_for('static', filename='uploads/' ~ post.author.avatar) }}" alt="">
+              {% else %}
+                {{ post.author.username[0].upper() }}
+              {% endif %}
+            </span>
+            {{ post.author.username }}
+          </a>
+          {% if post.author.location %}· 📍 {{ post.author.location }}{% endif %}
+          · {{ post.created_at.strftime('%Y-%m-%d') }}
+          · {{ post.comments.count() }} {{ _('comments') }}
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p class="text-muted">{{ _('No posts found.') }}</p>
+{% endif %}
+{% endblock %}

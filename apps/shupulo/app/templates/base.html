@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="{{ get_locale() }}" data-lang="{{ get_locale() }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ title or 'Shupulo' }}{% endblock %} – Shupulo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="nav-brand" href="{{ url_for('board.index') }}">Shupulo</a>
+  <div class="nav-links">
+    {% if current_user.is_authenticated %}
+      <a href="{{ url_for('messages.inbox') }}">
+        {{ _('Messages') }}
+        {% if unread_count > 0 %}<span class="badge">{{ unread_count }}</span>{% endif %}
+      </a>
+      {% if current_user.is_moderator %}
+        <a href="{{ url_for('admin.dashboard') }}">{{ _('Admin') }}</a>
+      {% endif %}
+      <a href="{{ url_for('auth.profile', username=current_user.username) }}" class="nav-user">
+        <span class="avatar-sm">
+          {% if current_user.avatar %}
+            <img src="{{ url_for('static', filename='uploads/' ~ current_user.avatar) }}" alt="">
+          {% else %}
+            {{ current_user.username[0].upper() }}
+          {% endif %}
+        </span>
+        {{ current_user.username }}
+      </a>
+      <form action="{{ url_for('auth.logout') }}" method="post" class="inline-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <button type="submit" class="btn-link">{{ _('Log out') }}</button>
+      </form>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}">{{ _('Log in') }}</a>
+      <a href="{{ url_for('auth.register') }}">{{ _('Register') }}</a>
+    {% endif %}
+    <span class="lang-switch">
+      <a href="{{ url_for('set_lang', lang='en') }}" class="{% if get_locale() == 'en' %}active{% endif %}">EN</a>
+      /
+      <a href="{{ url_for('set_lang', lang='ka') }}" class="{% if get_locale() == 'ka' %}active{% endif %}">KA</a>
+    </span>
+  </div>
+</nav>
+
+<div class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</div>
+
+<footer class="footer">
+  <p>&copy; {{ 2025 }} Shupulo</p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1>{{ _('Sent') }}</h1>
+  <a href="{{ url_for('messages.inbox') }}" class="btn btn-secondary">{{ _('Inbox') }}</a>
+</div>
+
+{% if messages %}
+<ul class="message-list">
+  {% for msg in messages %}
+  <li class="message-item">
+    <a href="{{ url_for('messages.view_message', message_id=msg.id) }}">
+      <span class="msg-from">{{ _('To:') }} {{ msg.recipient.username }}</span>
+      <span class="msg-preview">{{ msg.body[:80] }}{% if msg.body|length > 80 %}…{% endif %}</span>
+    </a>
+    <span class="msg-date">{{ msg.created_at.strftime('%Y-%m-%d') }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">{{ _('No sent messages.') }}</p>
+{% endif %}
+{% endblock %}

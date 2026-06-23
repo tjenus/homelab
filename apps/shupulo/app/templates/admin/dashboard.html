@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ _('Admin Dashboard') }}</h1>
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-number">{{ user_count }}</div>
+    <div class="stat-label">{{ _('Users') }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number">{{ post_count }}</div>
+    <div class="stat-label">{{ _('Posts') }}</div>
+  </div>
+</div>
+
+<nav class="admin-nav">
+  <a href="{{ url_for('admin.posts') }}" class="btn btn-secondary">{{ _('Manage Posts') }}</a>
+  {% if current_user.is_admin %}
+  <a href="{{ url_for('admin.users') }}" class="btn btn-secondary">{{ _('Manage Users') }}</a>
+  <a href="{{ url_for('admin.categories') }}" class="btn btn-secondary">{{ _('Manage Categories') }}</a>
+  {% endif %}
+</nav>
+{% endblock %}

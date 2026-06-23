@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="message-view">
+  <div class="message-header">
+    <p><strong>{{ _('From:') }}</strong> <a href="{{ url_for('auth.profile', username=msg.sender.username) }}">{{ msg.sender.username }}</a></p>
+    <p><strong>{{ _('To:') }}</strong> <a href="{{ url_for('auth.profile', username=msg.recipient.username) }}">{{ msg.recipient.username }}</a></p>
+    <p><strong>{{ _('Date:') }}</strong> {{ msg.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+  </div>
+  <div class="message-body">{{ msg.body | nl2br }}</div>
+  <div class="message-actions">
+    {% if msg.recipient_id == current_user.id %}
+    <a href="{{ url_for('messages.compose') }}?to={{ msg.sender.username }}" class="btn btn-secondary">{{ _('Reply') }}</a>
+    {% endif %}
+    <form method="post" action="{{ url_for('messages.delete_message', message_id=msg.id) }}" class="inline-form"
+          onsubmit="return confirm('{{ _('Delete this message?') }}')">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="btn btn-danger">{{ _('Delete') }}</button>
+    </form>
+    <a href="{{ url_for('messages.inbox') }}" class="btn btn-secondary">{{ _('Back to Inbox') }}</a>
+  </div>
+</div>
+{% endblock %}

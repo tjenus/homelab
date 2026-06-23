@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <h1>{{ _('Inbox') }}</h1>
+  <a href="{{ url_for('messages.compose') }}" class="btn btn-primary">{{ _('+ New Message') }}</a>
+  <a href="{{ url_for('messages.sent') }}" class="btn btn-secondary">{{ _('Sent') }}</a>
+</div>
+
+{% if messages %}
+<ul class="message-list">
+  {% for msg in messages %}
+  <li class="message-item {% if not msg.is_read %}unread{% endif %}">
+    <a href="{{ url_for('messages.view_message', message_id=msg.id) }}">
+      <span class="msg-from">{{ msg.sender.username }}</span>
+      <span class="msg-preview">{{ msg.body[:80] }}{% if msg.body|length > 80 %}…{% endif %}</span>
+    </a>
+    <span class="msg-date">{{ msg.created_at.strftime('%Y-%m-%d') }}</span>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="text-muted">{{ _('Your inbox is empty.') }}</p>
+{% endif %}
+{% endblock %}

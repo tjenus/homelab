@@ -1,0 +1,8 @@
+# English translations for Shupulo (identity mapping)
+msgid ""
+msgstr ""
+"Project-Id-Version: Shupulo 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"

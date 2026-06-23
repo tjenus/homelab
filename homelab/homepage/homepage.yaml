@@ -1,0 +1,176 @@
+---
+# 1. RBAC (Allows Homepage to pull data from your k3s cluster)
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: homepage
+  namespace: homepage
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: homepage-kubernetes-reader
+rules:
+  - apiGroups: [""]
+    resources: ["namespaces", "pods", "nodes", "configmaps"]
+    verbs: ["get", "list"]
+  - apiGroups: ["networking.k8s.io"]
+    resources: ["ingresses"]
+    verbs: ["get", "list"]
+  - apiGroups: ["traefik.io"]
+    resources: ["ingressroutes"]
+    verbs: ["get", "list"]
+  - apiGroups: ["metrics.k8s.io"]
+    resources: ["nodes", "pods"]
+    verbs: ["get", "list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: homepage-kubernetes-reader-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: homepage-kubernetes-reader
+subjects:
+  - kind: ServiceAccount
+    name: homepage
+    namespace: homepage
+---
+# 2. Configuration (Tailored to your Linkding and Pi-hole setup)
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: homepage-cfg
+  namespace: homepage
+data:
+  kubernetes.yaml: |
+    mode: cluster
+  settings.yaml: |
+    title: Home Pi Dashboard
+  services.yaml: |
+    - Media & Tools:
+        - Linkding:
+            icon: linkding.png
+            href: http://linkding.home
+            description: Bookmark Manager
+            # This ping check ensures the service is reachable
+            server: http://linkding.home
+        - Forgejo:
+            icon: forgejo.png
+            href: http://forgejo.home
+            description: My local Git
+            server: http://forgejo.home
+
+    - Infrastructure:
+        - Pi-hole:
+            icon: pi-hole.png
+            # Replace <PI_IP> and <PORT> with your actual Pi-hole details
+            href: http://192.168.178.23:8080/admin
+            description: DNS & Ad-blocker
+            widget:
+              type: pihole
+              url: http://192.168.178.23:8080
+              key: xxx
+              version: 6
+
+  widgets.yaml: |
+    - kubernetes:
+        cluster:
+          show: true
+          cpu: true
+          memory: true
+        nodes: true
+    - resources:
+        cpu: true
+        memory: true
+  bookmarks.yaml: ""
+---
+# 3. Deployment
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: homepage
+  namespace: homepage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: homepage
+  template:
+    metadata:
+      labels:
+        app: homepage
+    spec:
+      serviceAccountName: homepage
+      containers:
+        - name: homepage
+          image: ghcr.io/gethomepage/homepage:latest
+          env:
+            - name: HOMEPAGE_DISABLE_HOST_CHECK
+              value: "true"
+            - name: MY_POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+            - name: HOMEPAGE_ALLOWED_HOSTS
+              value: "*"
+          ports:
+            - containerPort: 3000
+          volumeMounts:
+            - name: config
+              mountPath: /app/config/kubernetes.yaml
+              subPath: kubernetes.yaml
+            - name: config
+              mountPath: /app/config/settings.yaml
+              subPath: settings.yaml
+            - name: config
+              mountPath: /app/config/services.yaml
+              subPath: services.yaml
+            - name: config
+              mountPath: /app/config/widgets.yaml
+              subPath: widgets.yaml
+      volumes:
+        - name: config
+          configMap:
+            name: homepage-cfg
+---
+# 4. Service
+apiVersion: v1
+kind: Service
+metadata:
+  name: homepage-svc
+  namespace: homepage
+spec:
+  ports:
+    - port: 3000
+      targetPort: 3000
+  selector:
+    app: homepage
+---
+# 5. Traefik IngressRoute (Your entry point)
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: homepage-ingress
+  namespace: homepage
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`homepage.home`)
+      kind: Rule
+      services:
+        - name: homepage-svc
+          port: 3000
+---
+# 6. Middleware
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: homepage-fix
+  namespace: homepage
+spec:
+  headers:
+    customRequestHeaders:
+      Host: "homepage.home"

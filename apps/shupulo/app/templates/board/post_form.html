@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-card">
+  <h1>{{ title }}</h1>
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="form-group">
+      {{ form.title.label }}
+      {{ form.title(class="form-control") }}
+      {% for e in form.title.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+    <div class="form-group">
+      {{ form.category_id.label }}
+      {{ form.category_id(class="form-control") }}
+      {% for e in form.category_id.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+    <div class="form-group">
+      {{ form.price.label }}
+      <div class="price-input-row">
+        <span class="price-currency">€</span>
+        {{ form.price(class="form-control", placeholder=_('Leave blank for free / barter')) }}
+      </div>
+      {% for e in form.price.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+    <div class="form-group">
+      {{ form.body.label }}
+      {{ form.body(class="form-control", rows=8) }}
+      {% for e in form.body.errors %}<span class="error">{{ e }}</span>{% endfor %}
+    </div>
+    <div class="form-group">
+      {{ form.image.label }}
+      {{ form.image(class="form-control-file") }}
+      {% for e in form.image.errors %}<span class="error">{{ e }}</span>{% endfor %}
+      {% if post and post.image_path %}
+        <div class="current-image">
+          <img src="{{ url_for('static', filename='uploads/' ~ post.image_path) }}" alt="{{ _('Current image') }}" style="max-height:120px;">
+          <small class="text-muted">{{ _('Upload a new image to replace the current one.') }}</small>
+        </div>
+      {% endif %}
+    </div>
+    {{ form.submit(class="btn btn-primary") }}
+    <a href="{{ url_for('board.index') }}" class="btn btn-secondary">{{ _('Cancel') }}</a>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,512 @@
+# Georgian translations for Shupulo
+msgid ""
+msgstr ""
+"Project-Id-Version: Shupulo 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ka\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Messages"
+msgstr "შეტყობინებები"
+
+msgid "Admin"
+msgstr "ადმინი"
+
+msgid "Log out"
+msgstr "გამოსვლა"
+
+msgid "Log in"
+msgstr "შესვლა"
+
+msgid "Register"
+msgstr "რეგისტრაცია"
+
+msgid "Home"
+msgstr "მთავარი"
+
+msgid "Inbox"
+msgstr "შემოსული"
+
+msgid "Sent"
+msgstr "გაგზავნილი"
+
+msgid "New Message"
+msgstr "ახალი შეტყობინება"
+
+msgid "Categories"
+msgstr "კატეგორიები"
+
+msgid "Recent Posts"
+msgstr "ბოლო პოსტები"
+
+msgid "+ New Post"
+msgstr "+ ახალი პოსტი"
+
+msgid "No posts yet. Be the first to post!"
+msgstr "ჯერ პოსტები არ არის. იყავი პირველი!"
+
+msgid "No categories yet."
+msgstr "კატეგორიები ჯერ არ არის."
+
+msgid "by"
+msgstr "ავტორი:"
+
+msgid "comments"
+msgstr "კომენტარი"
+
+msgid "Create Account"
+msgstr "ანგარიშის შექმნა"
+
+msgid "Username"
+msgstr "მომხმარებლის სახელი"
+
+msgid "Email"
+msgstr "ელ-ფოსტა"
+
+msgid "Password"
+msgstr "პაროლი"
+
+msgid "Repeat password"
+msgstr "გაიმეორეთ პაროლი"
+
+msgid "Remember me"
+msgstr "დამიმახსოვრე"
+
+msgid "Log In"
+msgstr "შესვლა"
+
+msgid "Already have an account?"
+msgstr "უკვე გაქვთ ანგარიში?"
+
+msgid "Don't have an account?"
+msgstr "არ გაქვთ ანგარიში?"
+
+msgid "Joined"
+msgstr "გაწევრიანდა"
+
+msgid "Send Message"
+msgstr "შეტყობინების გაგზავნა"
+
+msgid "Posts"
+msgstr "პოსტები"
+
+msgid "No posts yet."
+msgstr "ჯერ პოსტები არ არის."
+
+msgid "Title"
+msgstr "სათაური"
+
+msgid "Content"
+msgstr "შინაარსი"
+
+msgid "Category"
+msgstr "კატეგორია"
+
+msgid "Image (optional)"
+msgstr "სურათი (არასავალდებულო)"
+
+msgid "Images only."
+msgstr "მხოლოდ სურათები."
+
+msgid "Post"
+msgstr "გამოქვეყნება"
+
+msgid "Comment"
+msgstr "კომენტარი"
+
+msgid "Submit"
+msgstr "გაგზავნა"
+
+msgid "New Post"
+msgstr "ახალი პოსტი"
+
+msgid "Edit Post"
+msgstr "პოსტის რედაქტირება"
+
+msgid "Cancel"
+msgstr "გაუქმება"
+
+msgid "Current image"
+msgstr "მიმდინარე სურათი"
+
+msgid "Upload a new image to replace the current one."
+msgstr "ჩამოტვირთეთ ახალი სურათი არსებულის შესაცვლელად."
+
+msgid "Edit"
+msgstr "რედაქტირება"
+
+msgid "Delete"
+msgstr "წაშლა"
+
+msgid "Delete this post?"
+msgstr "წაიშალოს ეს პოსტი?"
+
+msgid "Leave a comment"
+msgstr "დატოვეთ კომენტარი"
+
+msgid "Write your comment…"
+msgstr "დაწერეთ კომენტარი…"
+
+msgid "to comment."
+msgstr "კომენტირებისთვის."
+
+msgid "Comments"
+msgstr "კომენტარები"
+
+msgid "Delete this comment?"
+msgstr "წაიშალოს კომენტარი?"
+
+msgid "Previous"
+msgstr "წინა"
+
+msgid "Next"
+msgstr "შემდეგი"
+
+msgid "No posts in this category yet."
+msgstr "ამ კატეგორიაში ჯერ პოსტები არ არის."
+
+msgid "To (username)"
+msgstr "ვისთვის (სახელი)"
+
+msgid "Message"
+msgstr "შეტყობინება"
+
+msgid "Send"
+msgstr "გაგზავნა"
+
+msgid "User not found."
+msgstr "მომხმარებელი ვერ მოიძებნა."
+
+msgid "That user cannot receive messages."
+msgstr "ეს მომხმარებელი შეტყობინებებს ვერ მიიღებს."
+
+msgid "Your inbox is empty."
+msgstr "შემოსული ყუთი ცარიელია."
+
+msgid "No sent messages."
+msgstr "გაგზავნილი შეტყობინებები არ არის."
+
+msgid "To:"
+msgstr "ვისთვის:"
+
+msgid "Back to Inbox"
+msgstr "შემოსულთან დაბრუნება"
+
+msgid "From:"
+msgstr "ვისგან:"
+
+msgid "Date:"
+msgstr "თარიღი:"
+
+msgid "Reply"
+msgstr "პასუხი"
+
+msgid "Delete this message?"
+msgstr "წაიშალოს შეტყობინება?"
+
+msgid "Admin Dashboard"
+msgstr "ადმინის პანელი"
+
+msgid "Users"
+msgstr "მომხმარებლები"
+
+msgid "Manage Posts"
+msgstr "პოსტების მართვა"
+
+msgid "Manage Users"
+msgstr "მომხმარებლების მართვა"
+
+msgid "Manage Categories"
+msgstr "კატეგორიების მართვა"
+
+msgid "← Dashboard"
+msgstr "← პანელი"
+
+msgid "Author"
+msgstr "ავტორი"
+
+msgid "Date"
+msgstr "თარიღი"
+
+msgid "Actions"
+msgstr "მოქმედებები"
+
+msgid "Name"
+msgstr "სახელი"
+
+msgid "Description"
+msgstr "აღწერა"
+
+msgid "New Category"
+msgstr "ახალი კატეგორია"
+
+msgid "Save"
+msgstr "შენახვა"
+
+msgid "Delete this category?"
+msgstr "წაიშალოს კატეგორია?"
+
+msgid "Role"
+msgstr "როლი"
+
+msgid "Status"
+msgstr "სტატუსი"
+
+msgid "Banned"
+msgstr "დაბლოკილი"
+
+msgid "Active"
+msgstr "აქტიური"
+
+msgid "Set"
+msgstr "დაყენება"
+
+msgid "Unban"
+msgstr "განბლოკვა"
+
+msgid "Ban"
+msgstr "დაბლოკვა"
+
+msgid "Account created! You can now log in."
+msgstr "ანგარიში შეიქმნა! ახლა შეგიძლიათ შეხვიდეთ."
+
+msgid "Invalid email or password."
+msgstr "არასწორი ელ-ფოსტა ან პაროლი."
+
+msgid "Your account has been banned."
+msgstr "თქვენი ანგარიში დაბლოკილია."
+
+msgid "Post created."
+msgstr "პოსტი გამოქვეყნდა."
+
+msgid "Post updated."
+msgstr "პოსტი განახლდა."
+
+msgid "Post deleted."
+msgstr "პოსტი წაიშალა."
+
+msgid "Comment added."
+msgstr "კომენტარი დაემატა."
+
+msgid "Comment deleted."
+msgstr "კომენტარი წაიშალა."
+
+msgid "Please log in to comment."
+msgstr "კომენტირებისთვის გთხოვთ შეხვიდეთ."
+
+msgid "Message sent."
+msgstr "შეტყობინება გაიგზავნა."
+
+msgid "Message deleted."
+msgstr "შეტყობინება წაიშალა."
+
+msgid "Category created."
+msgstr "კატეგორია შეიქმნა."
+
+msgid "Category deleted."
+msgstr "კატეგორია წაიშალა."
+
+msgid "Cannot delete category with existing posts."
+msgstr "კატეგორიის წაშლა შეუძლებელია, თუ მასში პოსტებია."
+
+msgid "You cannot change your own role."
+msgstr "საკუთარი როლის შეცვლა შეუძლებელია."
+
+msgid "You cannot ban yourself."
+msgstr "საკუთარი თავის დაბლოკვა შეუძლებელია."
+
+msgid "Username already taken."
+msgstr "ეს სახელი უკვე დაკავებულია."
+
+msgid "Email already registered."
+msgstr "ეს ელ-ფოსტა უკვე რეგისტრირებულია."
+
+# ── Role names (stored in DB, displayed in profile badge and admin dropdown) ──
+
+msgid "user"
+msgstr "მომხმარებელი"
+
+msgid "moderator"
+msgstr "მოდერატორი"
+
+msgid "admin"
+msgstr "ადმინი"
+
+msgid "User"
+msgstr "მომხმარებელი"
+
+msgid "Moderator"
+msgstr "მოდერატორი"
+
+# ── Category names & descriptions (seeded values) ──
+
+msgid "Tools & Equipment"
+msgstr "ხელსაწყოები და აღჭურვილობა"
+
+msgid "Hand tools, power tools, workshop gear, gardening equipment."
+msgstr "ხელსაწყოები, ელექტრო ხელსაწყოები, სახელოსნო აღჭურვილობა, მებაღეობის ინვენტარი."
+
+msgid "Electronics & Tech"
+msgstr "ელექტრონიკა და ტექნოლოგია"
+
+msgid "Phones, laptops, components, accessories."
+msgstr "ტელეფონები, ლეპტოპები, კომპონენტები, აქსესუარები."
+
+msgid "Clothing & Accessories"
+msgstr "ტანსაცმელი და აქსესუარები"
+
+msgid "Everyday wear, vintage pieces, shoes, bags."
+msgstr "ყოველდღიური ტანსაცმელი, ვინტაჟური ნივთები, ფეხსაცმელი, ჩანთები."
+
+msgid "Furniture & Home Goods"
+msgstr "ავეჯი და სახლის ნივთები"
+
+msgid "Tables, chairs, décor, kitchenware."
+msgstr "მაგიდები, სკამები, დეკორი, სამზარეულოს ნივთები."
+
+msgid "Books, Media & Collectibles"
+msgstr "წიგნები, მედია და კოლექციები"
+
+msgid "Books, comics, vinyl, games, hobby items."
+msgstr "წიგნები, კომიქსები, ვინილი, თამაშები, ჰობის ნივთები."
+
+msgid "Vehicles & Parts"
+msgstr "სატრანსპორტო საშუალებები და ნაწილები"
+
+msgid "Bikes, cars, spare parts, maintenance gear."
+msgstr "ველოსიპედები, მანქანები, სათადარიგო ნაწილები, სამოვლე ინვენტარი."
+
+msgid "Food & Produce"
+msgstr "საკვები და სასოფლო პროდუქცია"
+
+msgid "Homegrown vegetables, baked goods, preserves."
+msgstr "სახლის ბოსტნეული, საცხობი პროდუქტები, კონსერვები."
+
+# ── Price & marketplace ──
+
+msgid "Price (leave blank if free / barter)"
+msgstr "ფასი (დატოვეთ ცარიელი უფასო/გაცვლისთვის)"
+
+msgid "Price must be 0 or more."
+msgstr "ფასი უნდა იყოს 0 ან მეტი."
+
+msgid "Leave blank for free / barter"
+msgstr "დატოვეთ ცარიელი უფასო/გაცვლისთვის"
+
+msgid "Free"
+msgstr "უფასო"
+
+msgid "Free / Barter"
+msgstr "უფასო / გაცვლა"
+
+# ── Search ──
+
+msgid "Search"
+msgstr "ძებნა"
+
+msgid "Search posts…"
+msgstr "პოსტების ძებნა…"
+
+msgid "All categories"
+msgstr "ყველა კატეგორია"
+
+msgid "Any distance"
+msgstr "ნებისმიერი მანძილი"
+
+msgid "Page"
+msgstr "გვერდი"
+
+msgid "No posts found."
+msgstr "პოსტები ვერ მოიძებნა."
+
+msgid "result(s)"
+msgstr "შედეგი"
+
+msgid "for"
+msgstr "საძებნი:"
+
+msgid "Set your location in"
+msgstr "მიუთითეთ მდებარეობა"
+
+msgid "profile settings"
+msgstr "პროფილის პარამეტრებში"
+
+msgid "to use proximity search."
+msgstr "სიახლოვის ძებნისთვის."
+
+msgid "Showing posts from sellers within"
+msgstr "ნაჩვენებია გამყიდველების პოსტები"
+
+msgid "of your location."
+msgstr "თქვენი მდებარეობიდან."
+
+# ── Profile & settings ──
+
+msgid "Edit Profile"
+msgstr "პროფილის რედაქტირება"
+
+msgid "Posts by"
+msgstr "პოსტები:"
+
+msgid "Bio"
+msgstr "ბიო"
+
+msgid "Location"
+msgstr "მდებარეობა"
+
+msgid "Language"
+msgstr "ენა"
+
+msgid "Profile Picture"
+msgstr "პროფილის სურათი"
+
+msgid "Save Changes"
+msgstr "ცვლილებების შენახვა"
+
+msgid "Avatar"
+msgstr "ავატარი"
+
+msgid "Geocoded"
+msgstr "გეოკოდირებული"
+
+msgid "Used for proximity search. Enter a city or address."
+msgstr "გამოიყენება სიახლოვის ძებნისთვის. შეიყვანეთ ქალაქი ან მისამართი."
+
+msgid "PNG, JPG, WebP or GIF — max 5 MB, resized to 256×256."
+msgstr "PNG, JPG, WebP ან GIF — მაქს 5 MB, ზომა 256×256 პიქსელი."
+
+msgid "A short description about yourself…"
+msgstr "მოკლე ინფორმაცია თქვენს შესახებ…"
+
+msgid "e.g. Berlin, Germany"
+msgstr "მაგ. თბილისი, საქართველო"
+
+msgid "Profile updated."
+msgstr "პროფილი განახლდა."
+
+msgid "Location saved but could not be geocoded — proximity search won't work for this address."
+msgstr "მდებარეობა შენახულია, მაგრამ გეოკოდირება ვერ მოხდა — სიახლოვის ძებნა ამ მისამართზე არ იმუშავებს."
+
+# ── Error pages ──
+
+msgid "Page not found"
+msgstr "გვერდი ვერ მოიძებნა"
+
+msgid "The page you're looking for doesn't exist or has been moved."
+msgstr "გვერდი, რომელსაც ეძებთ, არ არსებობს ან გადაადგილებულია."
+
+msgid "Access denied"
+msgstr "წვდომა აკრძალულია"
+
+msgid "You don't have permission to view this page."
+msgstr "თქვენ არ გაქვთ ამ გვერდის სანახავი უფლება."
+
+msgid "Something went wrong"
+msgstr "მოხდა შეცდომა"
+
+msgid "An unexpected error occurred. Please try again later."
+msgstr "მოხდა მოულოდნელი შეცდომა. გთხოვთ სცადოთ მოგვიანებით."
+
+msgid "Go home"
+msgstr "მთავარ გვერდზე"
